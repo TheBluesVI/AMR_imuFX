@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<robot name="turtlebot3_burger" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:arg name="namespace" default=""/>
+  <xacro:property name="namespace" value="$(arg namespace)"/>
+
+  <material name="black"><color rgba="0.0 0.0 0.0 1.0"/></material>
+  <material name="dark"><color rgba="0.3 0.3 0.3 1.0"/></material>
+  <material name="light_black"><color rgba="0.4 0.4 0.4 1.0"/></material>
+  <material name="blue"><color rgba="0.0 0.0 0.8 1.0"/></material>
+  <material name="green"><color rgba="0.0 0.8 0.0 1.0"/></material>
+  <material name="grey"><color rgba="0.5 0.5 0.5 1.0"/></material>
+  <material name="orange"><color rgba="1.0 0.4235 0.0392 1.0"/></material>
+  <material name="brown"><color rgba="0.8706 0.8118 0.7647 1.0"/></material>
+  <material name="red"><color rgba="0.8 0.0 0.0 1.0"/></material>
+  <material name="white"><color rgba="1.0 1.0 1.0 1.0"/></material>
+
+  <!-- BASE FOOTPRINT -->
+  <link name="${namespace}base_footprint"/>
+
+  <joint name="${namespace}base_joint" type="fixed">
+    <parent link="${namespace}base_footprint"/>
+    <child link="${namespace}base_link"/>
+    <origin xyz="0.0 0.0 0.075" rpy="0 0 0"/>
+  </joint>
+
+  <!-- BASE LINK -->
+  <link name="${namespace}base_link">
+    <visual>
+      <origin xyz="-0.032 0 0.0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://turtlebot3_description/meshes/bases/burger_base.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="light_black"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.032 0 0.070" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.140 0.140 0.143"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.825735"/>
+      <inertia ixx="2.21e-03" ixy="0.0" ixz="0.0"
+               iyy="2.12e-03" iyz="0.0"
+               izz="2.00e-03"/>
+    </inertial>
+  </link>
+
+  <!-- WHEEL LEFT -->
+  <joint name="${namespace}wheel_left_joint" type="continuous">
+    <parent link="${namespace}base_link"/>
+    <child link="${namespace}wheel_left_link"/>
+    <origin xyz="0.0 0.25 0.0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+  </joint>
+
+  <link name="${namespace}wheel_left_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <mesh filename="package://turtlebot3_description/meshes/wheels/left_tire.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder length="0.025" radius="0.075"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.0285"/>
+      <inertia ixx="1.12e-05" ixy="0.0" ixz="0.0"
+               iyy="1.12e-05" iyz="0.0"
+               izz="2.07e-05"/>
+    </inertial>
+  </link>
+
+  <!-- WHEEL RIGHT -->
+  <joint name="${namespace}wheel_right_joint" type="continuous">
+    <parent link="${namespace}base_link"/>
+    <child link="${namespace}wheel_right_link"/>
+    <origin xyz="0.0 -0.25 0.0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+  </joint>
+
+  <link name="${namespace}wheel_right_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <mesh filename="package://turtlebot3_description/meshes/wheels/right_tire.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry>
+        <cylinder length="0.025" radius="0.075"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.0285"/>
+      <inertia ixx="1.12e-05" ixy="0.0" ixz="0.0"
+               iyy="1.12e-05" iyz="0.0"
+               izz="2.07e-05"/>
+    </inertial>
+  </link>
+
+  <!-- CASTER -->
+  <joint name="${namespace}caster_back_joint" type="fixed">
+    <parent link="${namespace}base_link"/>
+    <child link="${namespace}caster_back_link"/>
+    <origin xyz="-0.081 0 -0.075" rpy="0 0 0"/>
+  </joint>
+
+  <link name="${namespace}caster_back_link">
+    <collision>
+      <geometry>
+        <box size="0.030 0.009 0.020"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.005"/>
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0"
+               iyy="0.001" iyz="0.0"
+               izz="0.001"/>
+    </inertial>
+  </link>
+
+  <!-- IMU -->
+  <joint name="${namespace}imu_joint" type="fixed">
+    <parent link="${namespace}base_link"/>
+    <child link="${namespace}imu_link"/>
+    <origin xyz="0 0 0.195" rpy="0 0 0"/>
+  </joint>
+
+  <link name="${namespace}imu_link"/>
+
+  <!-- LIDAR A2M8 -->
+  <joint name="${namespace}scan_joint" type="fixed">
+    <parent link="${namespace}base_link"/>
+    <child link="${namespace}base_scan"/>
+    <origin xyz="0.25 0 0.03" rpy="0 0 3.14"/>
+  </joint>
+
+  <link name="${namespace}base_scan">
+    <visual>
+      <geometry>
+        <cylinder length="0.041" radius="0.038"/>
+      </geometry>
+      <material name="dark"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.041" radius="0.038"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.170"/>
+      <inertia ixx="6.9e-05" ixy="0.0" ixz="0.0"
+               iyy="6.9e-05" iyz="0.0"
+               izz="1.2e-04"/>
+    </inertial>
+  </link>
+
+</robot>
